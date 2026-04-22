@@ -1,0 +1,9 @@
+{
+  "name": "Invootex Local",
+  "values": [
+    { "key": "baseUrl", "value": "http://localhost:5000", "type": "default", "enabled": true },
+    { "key": "accessToken", "value": "", "type": "default", "enabled": true },
+    { "key": "invoiceId", "value": "", "type": "default", "enabled": true }
+  ]
+}
+
