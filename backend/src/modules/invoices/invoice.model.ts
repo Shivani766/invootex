@@ -10,6 +10,16 @@ const lineItemSchema = new Schema(
   { _id: false }
 );
 
+const newItemSchema = new Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    quantity: { type: Number, required: true, min: 0 },
+    price: { type: Number, required: true, min: 0 },
+    tax: { type: Number, required: true, min: 0, max: 100, default: 0 },
+  },
+  { _id: false }
+);
+
 const invoiceSchema = new Schema(
   {
     userId: { type: Schema.Types.ObjectId, required: true, index: true },
@@ -24,14 +34,23 @@ const invoiceSchema = new Schema(
     from: { type: Object, required: true, default: {} },
     to: { type: Object, required: true, default: {} },
 
-    issueDate: { type: Date },
+    // New fields
+    businessDetails: { type: Object, default: {} },
+    clientDetails: { type: Object, default: {} },
+    invoiceDate: { type: Date },
     dueDate: { type: Date },
+    items: { type: [newItemSchema], default: [] },
+    subtotal: { type: Number, default: 0 },
+    taxTotal: { type: Number, default: 0 },
+    discount: { type: Number, default: 0 },
+    totalAmount: { type: Number, default: 0 },
+    paymentDetails: { type: Object, default: {} },
 
     lineItems: { type: [lineItemSchema], required: true, default: [] },
     currency: { type: String, required: true, default: 'USD' },
 
     taxPercent: { type: Number, required: true, default: 0, min: 0, max: 100 },
-    discount: {
+    oldDiscount: {
       type: {
         kind: { type: String, enum: ['flat', 'percent'], required: true, default: 'flat' },
         value: { type: Number, required: true, default: 0, min: 0 },

@@ -1,0 +1,16 @@
+{
+  "github.copilot.chat.mcp.servers": {
+    "MongoDB": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mongodb-mcp-server",
+        "--connectionString",
+        "mongodb+srv://shivanid_db_user:Sunita@766@invoice.3dpild5.mongodb.net/"
+      ]
+    },
+    "Postman": {
+      "url": "https://mcp.postman.com/mcp"
+    }
+  }
+}
