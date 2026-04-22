@@ -44,6 +44,10 @@
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
     "vitest": "^4.1.4"
+<<<<<<< Updated upstream
   },
   "main": "index.js"
+=======
+  }
+>>>>>>> Stashed changes
 }

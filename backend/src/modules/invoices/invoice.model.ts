@@ -10,6 +10,7 @@ const lineItemSchema = new Schema(
   { _id: false }
 );
 
+<<<<<<< Updated upstream
 const newItemSchema = new Schema(
   {
     name: { type: String, required: true, trim: true },
@@ -20,6 +21,8 @@ const newItemSchema = new Schema(
   { _id: false }
 );
 
+=======
+>>>>>>> Stashed changes
 const invoiceSchema = new Schema(
   {
     userId: { type: Schema.Types.ObjectId, required: true, index: true },
@@ -34,6 +37,7 @@ const invoiceSchema = new Schema(
     from: { type: Object, required: true, default: {} },
     to: { type: Object, required: true, default: {} },
 
+<<<<<<< Updated upstream
     // New fields
     businessDetails: { type: Object, default: {} },
     clientDetails: { type: Object, default: {} },
@@ -45,12 +49,20 @@ const invoiceSchema = new Schema(
     discount: { type: Number, default: 0 },
     totalAmount: { type: Number, default: 0 },
     paymentDetails: { type: Object, default: {} },
+=======
+    issueDate: { type: Date },
+    dueDate: { type: Date },
+>>>>>>> Stashed changes
 
     lineItems: { type: [lineItemSchema], required: true, default: [] },
     currency: { type: String, required: true, default: 'USD' },
 
     taxPercent: { type: Number, required: true, default: 0, min: 0, max: 100 },
+<<<<<<< Updated upstream
     oldDiscount: {
+=======
+    discount: {
+>>>>>>> Stashed changes
       type: {
         kind: { type: String, enum: ['flat', 'percent'], required: true, default: 'flat' },
         value: { type: Number, required: true, default: 0, min: 0 },

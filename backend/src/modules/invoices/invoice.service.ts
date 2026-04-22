@@ -10,11 +10,16 @@ function round2(n: number) {
 export function computeTotals(input: {
   lineItems: Array<{ qty: number; unitPrice: number; description: string }>;
   taxPercent: number;
+<<<<<<< Updated upstream
   discount: { kind: 'flat' | 'percent'; value: number } | number;
+=======
+  discount: { kind: 'flat' | 'percent'; value: number };
+>>>>>>> Stashed changes
 }) {
   const subTotal = round2(
     input.lineItems.reduce((sum, li) => sum + round2(li.qty * li.unitPrice), 0)
   );
+<<<<<<< Updated upstream
   let discountObj: { kind: 'flat' | 'percent'; value: number };
   if (typeof input.discount === 'number') {
     discountObj = { kind: 'flat', value: input.discount };
@@ -24,6 +29,11 @@ export function computeTotals(input: {
   const taxAmount = round2((subTotal * input.taxPercent) / 100);
   const discountAmount =
     discountObj.kind === 'percent' ? round2((subTotal * discountObj.value) / 100) : round2(discountObj.value);
+=======
+  const taxAmount = round2((subTotal * input.taxPercent) / 100);
+  const discountAmount =
+    input.discount.kind === 'percent' ? round2((subTotal * input.discount.value) / 100) : round2(input.discount.value);
+>>>>>>> Stashed changes
   const grandTotal = round2(Math.max(0, subTotal + taxAmount - discountAmount));
 
   return { subTotal, taxAmount, discountAmount, grandTotal };
@@ -75,7 +85,11 @@ export async function createInvoice(opts: { userId: string; userPlan: 'free' | '
   const totals = computeTotals({
     lineItems,
     taxPercent: opts.body.taxPercent ?? 0,
+<<<<<<< Updated upstream
     discount: opts.body.oldDiscount ?? opts.body.discount ?? { kind: 'flat', value: 0 },
+=======
+    discount: opts.body.discount ?? { kind: 'flat', value: 0 },
+>>>>>>> Stashed changes
   });
 
   const doc = await Invoice.create({
